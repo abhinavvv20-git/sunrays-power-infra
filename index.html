@@ -101,6 +101,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;bo
 .sent{display:none;background:#0f5a27;color:#fff;border-radius:12px;padding:16px 18px;font-weight:500}
 .btn.d{background:#1e8f3e;color:#fff}.btn.d:hover{background:#0f5a27}
 .tagline{font-weight:600;color:#ffd9a8;font-size:15px;margin-bottom:12px}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:600;padding:0 18px 0 14px;height:52px;border-radius:26px;box-shadow:0 6px 18px rgba(0,0,0,.25)}.wa:hover{background:#1ebe5b}.wa svg{width:26px;height:26px}
+@media(max-width:600px){.wa span{display:none}.wa{padding:0;width:56px;justify-content:center}}
 footer{background:#0b2a17;color:#c3d6c8;font-size:14px}
 footer .wrap>div{display:grid;gap:4px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px)}
@@ -223,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <div class="info">
         <div><b>Registered office</b>G-198A, RIICO Industrial Area, Mansarovar, Jaipur, Rajasthan 302020</div>
         <div><b>Phone</b><a href="tel:+919414041924">+91 94140 41924</a></div>
-        <div><b>Email</b><a href="mailto:sunrayspowerinfra2026@gmail.com">sunrayspowerinfra2026@gmail.com</a></div>
+        <div><b>Email</b><a href="mailto:sunraysinfrapower26@gmail.com">sunraysinfrapower26@gmail.com</a></div>
       </div>
     </div>
     <form id="f" class="form" novalidate>
@@ -242,6 +245,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
+<a class="wa" href="https://wa.me/919414041924?text=Hi%2C%20I%27m%20interested%20in%20a%20solar%20project.%20Please%20share%20details." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 002.2-1.5 2.7 2.7 0 00.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp us</span></a>
 <footer><div class="wrap"><div><span>© <span id="yr"></span> Sunrays Power and Infra LLP</span><span>G-198A, RIICO Industrial Area, Mansarovar, Jaipur 302020 · +91 94140 41924</span></div><div><span>LLPIN: ADB-2954</span><span>GSTIN: 08AGAF55829D1ZX</span></div></div></footer>
 
 <script>
@@ -299,13 +303,22 @@ const calc=()=>{
 ['units','tariff','type'].forEach(i=>$(i).addEventListener('input',calc));
 calc();
 
-$('f').addEventListener('submit',e=>{
+$('f').addEventListener('submit',async e=>{
   e.preventDefault();
-  const n=$('n').value.trim(), p=$('p').value.trim(), box=$('sent');
+  const n=$('n').value.trim(), p=$('p').value.trim(), box=$('sent'), btn=e.target.querySelector('button');
   box.style.display='block';
   if(!n||!p){box.textContent='Please add your name and phone number.';return}
-  box.textContent=`Thanks, ${n}. Enquiry captured in this preview. The form will be connected to email once the site is hosted.`;
-  e.target.reset();
+  btn.disabled=true;btn.textContent='Sending...';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/sunraysinfrapower26@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'New website enquiry: '+$('k').value,_template:'table',_captcha:'false',Name:n,Phone:p,City:$('c').value.trim(),'Project type':$('k').value,Message:$('m').value.trim()})});
+    if(!r.ok)throw 0;
+    box.textContent=`Thanks, ${n}. We have received your enquiry and will call you on ${p} soon.`;
+    e.target.reset();
+  }catch(_){
+    box.textContent='Sorry, this could not be sent. Please call or WhatsApp us on +91 94140 41924.';
+  }
+  btn.disabled=false;btn.textContent='Send enquiry';
 });
 $('yr').textContent=new Date().getFullYear();
 }
