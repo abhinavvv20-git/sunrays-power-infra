@@ -318,9 +318,8 @@ $('f').addEventListener('submit',async e=>{
   if(!n||!p){box.textContent='Please add your name and phone number.';return}
   btn.disabled=true;btn.textContent='Sending...';
   try{
-    const r=await fetch('https://formsubmit.co/ajax/sunraysinfrapower26@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:'New website enquiry: '+$('k').value,_template:'table',_captcha:'false',Name:n,Phone:p,City:$('c').value.trim(),'Project type':$('k').value,Message:$('m').value.trim()})});
-    if(!r.ok)throw 0;
+    const fd=new URLSearchParams({'entry.1140847985':n,'entry.1744784377':p,'entry.2073259289':$('c').value.trim(),'entry.167272766':$('k').value,'entry.1540462027':$('m').value.trim()});
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSfWjSzO5SMe6xqtmqowRbNlURmrX34M5X2ArcuYh5xcFEl40w/formResponse',{method:'POST',mode:'no-cors',body:fd});
     box.textContent=`Thanks, ${n}. We have received your enquiry and will call you on ${p} soon.`;
     e.target.reset();
   }catch(_){
